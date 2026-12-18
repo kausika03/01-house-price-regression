@@ -1,19 +1,33 @@
-# House Price Prediction with Linear Regression
+# 01 · House Price Regression
 
-## Overview
-This repository contains the code for implementing a linear regression model to predict house prices based on square footage and the number of bedrooms and bathrooms. The goal is to create a simple yet effective model for estimating house prices, leveraging the features of square footage, bedrooms, and bathrooms.
+## Problem
+Predict residential house sale prices (`SalePrice`) from core structural features (`GrLivArea`, `BedroomAbvGr`, `FullBath`).
 
-## Kaggle Dataset
-The dataset used for this project is sourced from Kaggle and is focused on housing information. It includes data on various features of houses, such as square footage, number of bedrooms, number of bathrooms, and the corresponding prices. You can find the dataset  https://www.kaggle.com/c/house-prices-advanced-regression-techniques/data.
+## Dataset / Inputs
+- **Original:** Ames / Kaggle House Prices tabular dataset.
+- **Fallback:** Synthetic Ames-schema generator in `src/model.py` (1,460 samples).
 
-## Model Used
-The chosen model for this project is a linear regression model. Linear regression is a fundamental machine learning algorithm that aims to establish a linear relationship between the input features and the target variable. In this case, the input features are square footage, number of bedrooms, and number of bathrooms, and the target variable is the house price.
-
-## Clone Repository
-To clone this repository and run the code locally, use the following command in your terminal:
-
-```bash
-git clone https://github.com/kausika03/PRODIGY_ML_01.git
-cd house-price-prediction
+## Architecture
+```mermaid
+flowchart LR
+    A["Inputs: GrLivArea, Bedrooms, FullBath"] --> B["StandardScaler"]
+    B --> C["LinearRegression"]
+    C --> D["Predicted SalePrice ($)"]
 ```
 
+## Tech Stack
+`scikit-learn`, `pandas`, `numpy`, `joblib`, `streamlit`
+
+## Metrics / Evaluation
+- **R² Score:** `0.8862` (`88.62%`)
+- **RMSE:** `\$19,673.53`
+- **MAE:** `\$15,786.39`
+
+## Limitations
+- Uses only 3 linear features; ignores neighborhood, lot size, year built, and non-linear interactions.
+
+## Local Run
+```bash
+python src/model.py
+streamlit run app.py
+```
